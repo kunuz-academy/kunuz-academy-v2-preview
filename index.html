@@ -21,6 +21,8 @@ else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElem
   --bg:#f7f8fb; --surface:#ffffff; --surface2:#eef1f7;
   --text:#14213d; --muted:#5b6b85; --border:#dde3ee;
   --green:#15803d; --green-soft:#e8f6ec; --red:#dc2626; --red-soft:#fdecec;
+  --teal:#0f766e; --teal2:#115e59; --teal-soft:#e6f4f1;
+  --purple:#7c3aed; --purple2:#6d28d9; --purple-soft:#f1eafd;
   --radius:16px; --shadow:0 2px 10px rgba(11,31,58,.06),0 10px 30px rgba(11,31,58,.05);
   --header-h:60px;
 }
@@ -28,6 +30,8 @@ else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElem
   --bg:#0a1220; --surface:#111c30; --surface2:#182740;
   --text:#eaf0fa; --muted:#9db0cc; --border:#24365a;
   --orange-soft:#2a1c0e; --green-soft:#0f2a1a; --red-soft:#2c1212;
+  --teal:#2dd4bf; --teal2:#5eead4; --teal-soft:#0b2b28;
+  --purple:#a78bfa; --purple2:#c4b5fd; --purple-soft:#211338;
   --shadow:0 2px 10px rgba(0,0,0,.35);
   color-scheme:dark;
 }
@@ -72,6 +76,9 @@ nav.main a:hover,nav.main a.active{color:var(--text);background:var(--surface2)}
 .chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface2);color:var(--muted);border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:700}
 .chip.orange{background:var(--orange-soft);color:var(--orange2)}
 .chip.green{background:var(--green-soft);color:var(--green)}
+.chip.teal{background:var(--teal-soft);color:var(--teal2)}
+.chip.purple{background:var(--purple-soft);color:var(--purple2)}
+.chip.type{font-weight:900}
 
 /* Hero */
 .hero{background:radial-gradient(700px 340px at 85% -60px,rgba(249,115,22,.28),transparent 60%),radial-gradient(600px 300px at 10% 110%,rgba(27,58,107,.9),transparent 65%),linear-gradient(160deg,var(--navy2),var(--navy));color:#fff;padding:56px 0 48px;position:relative;overflow:hidden}
@@ -104,6 +111,17 @@ section.block{padding:44px 0 8px}
 .lesson-num{width:44px;height:44px;flex:none;border-radius:13px;background:var(--navy);color:#fff;font-weight:900;font-size:1.1rem;display:grid;place-items:center}
 .lesson-card.next{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange-soft),var(--shadow)}
 .lesson-card.next .lesson-num{background:var(--orange)}
+.lesson-card.done .lesson-num{background:var(--green)}
+.lesson-card.type-pro{border-top:4px solid var(--teal)}
+.lesson-card.type-pro .lesson-num{background:var(--teal)}
+.lesson-card.type-pro:hover{border-color:var(--teal)}
+.lesson-card.type-pro.next{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft),var(--shadow)}
+.lesson-card.type-pro.next .lesson-num{background:var(--teal)}
+.lesson-card.type-ai{border-top:4px solid var(--purple)}
+.lesson-card.type-ai .lesson-num{background:var(--purple)}
+.lesson-card.type-ai:hover{border-color:var(--purple)}
+.lesson-card.type-ai.next{border-color:var(--purple);box-shadow:0 0 0 2px var(--purple-soft),var(--shadow)}
+.lesson-card.type-ai.next .lesson-num{background:var(--purple)}
 .lesson-card.done .lesson-num{background:var(--green)}
 .lesson-card h3{margin-bottom:4px;overflow-wrap:anywhere}
 .lesson-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:11px;align-content:flex-start}
@@ -232,6 +250,10 @@ textarea.notes:focus{outline:2px solid var(--orange);border-color:transparent}
 footer{border-top:1px solid var(--border);margin-top:56px;padding:30px 0 40px;color:var(--muted);font-size:.92rem}
 footer .cols{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 .error-box{text-align:center;padding:60px 20px}
+.page-head.type-pro{border-inline-start:5px solid var(--teal);padding-inline-start:16px}
+.page-head.type-ai{border-inline-start:5px solid var(--purple);padding-inline-start:16px}
+.identity-grid .tag.teal{color:var(--teal2)}
+.identity-grid .tag.purple{color:var(--purple2)}
 .notice{background:var(--orange-soft);border:1px solid color-mix(in srgb,var(--orange) 35%,transparent);border-radius:13px;padding:14px 17px;font-weight:600;margin-bottom:16px}
 </style>
 </head>
@@ -280,7 +302,7 @@ const LEVELS=[
 ];
 /* Level 1 lessons — videos evaluated 2026-12-30 round 2 (see kunuz-academy-v2-level1-evaluation.md); all ≥75. Video object may carry start (seconds) for embed offset. */
 const LESSONS=[
-{id:'1-1',level:1,n:1,title:'ما هو التسويق؟ المنظومة والفنل قبل الإعلان',duration:'30 دقيقة · فيديوهان',minutes:40,
+{id:'1-1',level:1,n:1,type:'core',title:'ما هو التسويق؟ المنظومة والفنل قبل الإعلان',duration:'30 دقيقة · فيديوهان',minutes:40,
  videos:[
   {id:'cfjKH_Cf65k',title:'افهم التسويق صح من الصفر (Need, Want, STP & 4Ps)',channel:'Dr Nardeen Salib',duration:'9:23'},
   {id:'d5cVZg8Rh0U',title:'أسهل شرح للماركتنج فانلز',channel:'Ehab Shafik',duration:'20:19'}],
@@ -292,7 +314,7 @@ const LESSONS=[
   {q:'عميل بيشتكي إن الإعلانات مش بتبيع، والمنتج سعره ضعف المنافسين من غير ميزة واضحة. المشكلة الأقرب؟',opts:['الاستهداف غلط','مشكلة عرض وتسعير قبل ما تكون مشكلة إعلان','الميزانية قليلة'],a:1,why:'الإعلان بيوصّل العرض للناس، مش بيصلّح عرض ضعيف.'},
   {q:'رسالة «اشتري دلوقتي بخصم 30%» لجمهور أول مرة يسمع عنك؟',opts:['مثالية','سابقة لأوانها — الجمهور لسه في مرحلة الوعي','تعتمد على المنصة'],a:1,why:'كل مرحلة في الفنل لها رسالتها؛ البيع المباشر لجمهور بارد بيضيّع الميزانية.'},
   {q:'أي عنصر من دول مش من عناصر المزيج التسويقي؟',opts:['المنتج','التوزيع','لون زرار الشراء'],a:2,why:'العناصر: منتج، سعر، توزيع، ترويج.'}],peers:[]},
-{id:'1-2',level:1,n:2,title:'سلوك المستهلك والبيرسونا: مين بنكلمه وليه هيشتري',duration:'13 دقيقة',minutes:24,
+{id:'1-2',level:1,n:2,type:'core',title:'سلوك المستهلك والبيرسونا: مين بنكلمه وليه هيشتري',duration:'13 دقيقة',minutes:24,
  videos:[{id:'S8pURv56hbI',title:'كيفية تحديد الجمهور المستهدف من خلال buyer persona',channel:'ماركتنج صح',duration:'13:23'}],
  desc:'بناء بيرسونا حقيقية بدافع واعتراض ولحظة شراء، مش مجرد سن ومدينة.',
  outcomes:['تبني بيرسونا باحتياجات واعتراضات حقيقية','تفرّق بين الجمهور والبيرسونا','تكتب رسالة تناسب دافع العميل واعتراضه'],
@@ -302,7 +324,7 @@ const LESSONS=[
   {q:'بيرسونا مكتوب فيها «ستات 25-35 بيحبوا التسوق». المشكلة؟',opts:['مفيش مشكلة','وصف ديموجرافي سطحي من غير احتياج واعتراض','السن غلط'],a:1,why:'البيرسونا المفيدة فيها الدافع والاعتراض ولحظة الشراء.'},
   {q:'العميل بيشتري أساسًا؟',opts:['مواصفات المنتج','نتيجة وإحساس: راحة أو مكانة أو أمان','أرخص سعر دائمًا'],a:1,why:'المواصفات وسيلة، النتيجة هي الدافع.'},
   {q:'أفضل مصدر لبناء بيرسونا؟',opts:['تخمين الفريق','مقابلات ومراجعات عملاء حقيقيين','إعلانات المنافسين بس'],a:1,why:'كلام العملاء الحقيقي بيكشف الدافع والاعتراض بلغة العميل نفسه.'}],peers:[]},
-{id:'1-3',level:1,n:3,title:'مدخل الميديا باينج: المنصات ودور الميديا باير',duration:'28 دقيقة',minutes:38,
+{id:'1-3',level:1,n:3,type:'core',title:'مدخل الميديا باينج: المنصات ودور الميديا باير',duration:'28 دقيقة',minutes:38,
  videos:[{id:'qTDy4YelzxY',title:'90% من الناس ميعرفوش المعلومات دي عن الميديا باينج',channel:'Abader Saber',duration:'27:32',start:105}],
  desc:'خريطة المجال: المنصات، دور الميديا باير، وطريق التعلم — قبل الغوص في أي منصة.',
  outcomes:['تفهم دور الميديا باير داخل منظومة التسويق','تعرف المنصات الرئيسية ومتى تستخدم كل واحدة','ترسم طريق تعلمك في المستويات الجاية'],
@@ -312,7 +334,7 @@ const LESSONS=[
   {q:'دور الميديا باير الأساسي؟',opts:['تصميم الصور','توصيل العرض للجمهور الصح بميزانية محسوبة وقرار بالأرقام','كتابة المحتوى'],a:1,why:'الميديا باينج قرار وقياس، مش زرار إطلاق.'},
   {q:'أهم معيار لاختيار المنصة؟',opts:['الأرخص','جمهورك موجود وبيشتري فين','الأشهر'],a:1,why:'المنصة وسيلة للوصول للجمهور الصح في مرحلته الصح.'},
   {q:'عميل بيبحث بجوجل عن منتج جاهز يشتريه. دي نية؟',opts:['وعي بارد','نية شراء عالية تناسب إعلانات البحث','ولاء'],a:1,why:'البحث نية جاهزة، عكس الاكتشاف على السوشيال.'}],peers:[]},
-{id:'1-4',level:1,n:4,title:'التراكينج الأساسي: البيكسل والأحداث وUTM',duration:'26 دقيقة · فيديوهان',minutes:37,
+{id:'1-4',level:1,n:4,type:'core',title:'التراكينج الأساسي: البيكسل والأحداث وUTM',duration:'26 دقيقة · فيديوهان',minutes:37,
  videos:[
   {id:'PZVtdalYiM0',title:'شرح الـ Facebook Pixel و الـ Tracking - مقدمة',channel:'Ahmed Sobhy',duration:'9:19'},
   {id:'1MquEVQZWwo',title:'تتبع مصدر العميل | UTM Codes Tracking',channel:'Bassem Magdy',duration:'16:58'}],
@@ -324,7 +346,7 @@ const LESSONS=[
   {q:'من غير تراكينج سليم، أخطر نتيجة؟',opts:['الإعلان مش هيتنشر','بتحسّن على أرقام غلط وانت مش عارف','السعر هيزيد'],a:1,why:'قياس غلط يعني قرارات غلط بثقة.'},
   {q:'UTM فايدته الأساسية؟',opts:['تجميل الرابط','معرفة مصدر كل زيارة وطلب بدقة','تسريع الموقع'],a:1,why:'UTM بيوسم مصدر الزيارة عشان تنسب النتيجة صح.'},
   {q:'حدث «شراء» لازم يتنفذ إمتى؟',opts:['عند فتح صفحة المنتج','بعد إتمام الدفع فعليًا','عند الضغط على الإعلان'],a:1,why:'حدث التحويل يمثل الفعل الحقيقي المكتمل.'}],peers:[]},
-{id:'1-5',level:1,n:5,title:'المقاييس والمؤشرات وعلاقتها بهامش الربح',duration:'12 دقيقة + شرح الهامش',minutes:28,
+{id:'1-5',level:1,n:5,type:'core',title:'المقاييس والمؤشرات وعلاقتها بهامش الربح',duration:'12 دقيقة + شرح الهامش',minutes:28,
  videos:[{id:'OYJkYRMnW9I',title:'أهم 5 مؤشرات (CPM-CTR-CPC-CPA-ROAS)',channel:'Naviads',duration:'11:41'}],
  desc:'CTR وCPC وCPM وCPA وROAS — وإمتى الرقم الحلو شكليًا بيخسّرك فعليًا.',
  outcomes:['تحسب المقاييس الأساسية وتفسرها','تربط ROAS بهامش الربح ونقطة التعادل','تحسب أقصى تكلفة اكتساب تقدر تدفعها'],
@@ -334,7 +356,7 @@ const LESSONS=[
   {q:'صرفت 1000 جنيه وجبت مبيعات 4000. ROAS؟',opts:['0.25','4','40'],a:1,why:'ROAS = الإيراد ÷ الإنفاق.'},
   {q:'ROAS = 3 وهامش ربحك 25%. النتيجة؟',opts:['ربح أكيد','خسارة — التعادل عند ROAS يساوي 4','تعادل'],a:1,why:'نقطة التعادل = 1 ÷ هامش الربح = 4.'},
   {q:'منتج بـ1000 جنيه وهامشه 300. أقصى CPA للتعادل؟',opts:['100 جنيه','300 جنيه','1000 جنيه'],a:1,why:'أقصى تكلفة اكتساب = هامش الربح للطلب الواحد.'}],peers:[]},
-{id:'1-6',level:1,n:6,title:'قراءة النتائج والتحليل الأول',duration:'24 دقيقة',minutes:35,
+{id:'1-6',level:1,n:6,type:'core',title:'قراءة النتائج والتحليل الأول',duration:'24 دقيقة',minutes:35,
  videos:[{id:'avaBSIHOcaE',title:'تحليل نتائج اعلانات الفيسبوك الممولة بطريقة سليمة',channel:'Bassem Magdy',duration:'24:07'}],
  desc:'إزاي تقرأ نتائج حملة وتحدد مكان التسريب وتقرر: أكمل، أعدّل، ولا أوقف.',
  outcomes:['تقرأ نتائج الحملة بترتيب منطقي','تحدد مكان التسريب في الفنل من الأرقام','تاخد قرار إيقاف أو استمرار بداتا كافية'],
@@ -343,7 +365,27 @@ const LESSONS=[
  quiz:[
   {q:'CTR عالي ومبيعات صفر. التسريب الأقرب؟',opts:['الإعلان','صفحة المنتج أو العرض بعد الضغطة','الميزانية'],a:1,why:'الناس بتضغط ومش بتشتري — المشكلة بعد الضغطة.'},
   {q:'إمتى توقف حملة اختبار؟',opts:['بعد أول ساعة','بعد داتا كافية للحكم','لما تزهق'],a:1,why:'قرار بدري على داتا قليلة هو أغلى غلطة.'},
-  {q:'CPC رخيص جدًا ومفيش مبيعات. الحكم؟',opts:['الحملة ناجحة','ضغطات رخيصة بلا قيمة — راجع الجمهور والعرض','زوّد الميزانية فورًا'],a:1,why:'المقياس النهائي هو البيع الربحي، مش رخص الضغطة.'}],peers:[]}
+  {q:'CPC رخيص جدًا ومفيش مبيعات. الحكم؟',opts:['الحملة ناجحة','ضغطات رخيصة بلا قيمة — راجع الجمهور والعرض','زوّد الميزانية فورًا'],a:1,why:'المقياس النهائي هو البيع الربحي، مش رخص الضغطة.'}],peers:[]},
+{id:'1-7',level:1,n:7,type:'pro',title:'قراءة البريف: أسئلة الميديا باير قبل أي حملة',duration:'15 دقيقة',minutes:25,
+ videos:[{id:'A02ecNd-k5w',title:'قراءة البريف وأسئلة الميديا باير',channel:'Mohamed Tarek',duration:'14:48'}],
+ desc:'درس مسار مهني: قبل ما تطلق أي حملة، اسأل الأسئلة اللي تكشف المشكلة الحقيقية — لأن المشكلة قد لا تكون في الإعلان أصلًا.',
+ outcomes:['تقرأ أي بريف وتكتشف النواقص قبل التنفيذ','تسأل عن الهامش ومتوسط الأوردر والتراكينج قبل الميزانية','تحدد هدفًا قابلًا للقياس بدل «عايزين مبيعات»'],
+ chapters:[],
+ summary:'<p><b>البريف الناقص أغلى من الحملة الغلط.</b> الميديا باير الشاطر ما بيبدأش من لوحة الإعلانات، بيبدأ من فهم البيزنس: بنبيع إيه؟ لمين؟ بهامش قد إيه؟ والهدف رقم ولا انطباع؟</p><div class="notice">قالب أسئلة البريف من كونوز أكاديمي — اسألها كلها قبل أي حملة:<ul><li><b>هامش الربح:</b> المنتج بيكلف كام وبيتباع بكام بعد الشحن والرسوم؟ (منه نحسب نقطة التعادل وأقصى CPA)</li><li><b>متوسط قيمة الأوردر:</b> العميل بيشتري بكام في المرة؟ وفيه منتجات مكملة ترفعه؟</li><li><b>التراكينج:</b> البيكسل راكب والأحداث متحققة؟ الطلبات بتتسجل فين؟</li><li><b>الهدف:</b> مبيعات ولا عملاء محتملين ولا وعي؟ وبرقم مستهدف ومدة قد إيه؟</li><li><b>الميزانية:</b> كام للاختبار وكام للاستمرار؟ وإمتى نقرر نكمل أو نوقف؟</li><li><b>الجمهور والعرض:</b> مين العميل المثالي؟ إيه الاعتراض الأشهر؟ وإيه اللي يميزنا عن المنافس؟</li></ul></div><ul><li>لو العميل مش عارف هامشه، دي أول مهمة قبل الإعلان.</li><li>وثّق إجابات البريف كتابة — الذاكرة بتخون في الاجتماعات.</li></ul>',
+ quiz:[
+  {q:'عميل قالك «عايز مبيعات» من غير أرقام. أول خطوة؟',opts:['إطلاق حملة فورًا','أسئلة البريف: هامش، متوسط أوردر، تراكينج، هدف برقم، ميزانية','طلب ميزانية أكبر'],a:1,why:'هدف بلا رقم وهامش مجهول يعني حملة بلا حكم على نجاحها.'},
+  {q:'ليه سؤال الهامش قبل سؤال الميزانية؟',opts:['فضول','الهامش بيحدد نقطة التعادل وأقصى تكلفة اكتساب، ومنه تتحدد الميزانية المنطقية','عشان نتفاوض'],a:1,why:'من غير هامش، أي ROAS رقم أعمى.'},
+  {q:'التراكينج مش راكب والعميل مستعجل يطلق. القرار الصح؟',opts:['نطلق ونصلح بعدين','نركّب ونتحقق من الأحداث الأول — قياس غلط أغلى من التأخير','نعتمد على إحساسنا'],a:1,why:'حملة بلا قياس سليم قراراتها كلها تخمين.'}],peers:[]},
+{id:'1-8',level:1,n:8,type:'ai',title:'الذكاء الاصطناعي في شغلك: بحث وتلخيص ومراجعة',duration:'46 دقيقة',minutes:56,
+ videos:[{id:'HBCRzzl55JY',title:'الذكاء الاصطناعي في شغل الميديا باير',channel:'Bassem Magdy',duration:'46:14'}],
+ desc:'درس ذكاء اصطناعي: تستخدم أدوات AI في بحث السوق وتلخيص البريف ومراجعة الأرقام — بسرعة، ومن غير ما تسلّم عقلك لها.',
+ outcomes:['تستخدم AI في بحث سوق ومنافسين وتلخيص بريف','تبني برومبت واضح: سياق ومهمة وقيود وشكل مخرج','تراجع مخرجات AI وتتحقق من الأرقام والادعاءات قبل النشر'],
+ chapters:[],
+ summary:'<p><b>الذكاء الاصطناعي مسرّع، مش بديل عن الحكم.</b> في المستوى الأول استخدمه في ثلاث مهام: بحث السوق والمنافسين، تلخيص البريف والمستندات، ومراجعة الأرقام والحسابات. القاعدة: اعمل الحاجة بإيدك الأول عشان تعرف تحكم على مخرجاته.</p><div class="notice">قواعد التحقق من كونوز أكاديمي:<ul><li><b>راجع كل رقم:</b> AI بيخترع أرقام ومصادر بثقة. أي إحصائية أو Benchmark لازم تتأكد منها من مصدر أصلي قبل ما تطلع للعميل.</li><li><b>لا وعود مستحيلة:</b> لو المخرج فيه وعد زي «نتائج مضمونة 99%» أو أرقام مبيعات خيالية، ده مرفوض — ما تنشرش وعد ما تقدرش تثبته.</li><li><b>تحقق من ادعاءات المنتج:</b> الفوائد الصحية أو العلاجية أو مواصفات المنتج اللي AI كتبها لازم تطابق الحقيقة واللوائح — ادعاء غلط بيعرّض الحساب والبراند للخطر.</li></ul></div><p><b>هيكل برومبت عملي:</b> سياق (البيزنس والجمهور والهدف) + مهمة محددة واحدة + قيود (لغة، طول، ممنوعات) + شكل المخرج (جدول، نقاط، خطة) + مثال لما يعجبك. برومبت غامض = مخرج عام.</p><ul><li>اطلب من AI يراجع حساباتك، وانت راجع حساباته.</li><li>الذوق والاختيار النهائي بشري دائمًا.</li></ul>',
+ quiz:[
+  {q:'AI ادالك Benchmark بيقول «متوسط CTR في مجالك 8%». تعمل إيه؟',opts:['تستخدمه في التقرير','تتحقق منه من مصدر أصلي قبل أي استخدام','تزوّد عليه شوية'],a:1,why:'AI بيخترع أرقام بثقة — التحقق قبل النشر قاعدة لا استثناء فيها.'},
+  {q:'مخرج AI فيه وعد «مبيعات مضمونة 99%». الحكم؟',opts:['وعد قوي يبيع','مرفوض — وعد مستحيل الإثبات يعرّض الحساب والبراند للخطر','ننشره ونشوف'],a:1,why:'لا وعود نتائج مضمونة، في أي محتوى.'},
+  {q:'برومبت قوي بيتكون من؟',opts:['سؤال قصير وخلاص','سياق ومهمة محددة وقيود وشكل مخرج','اسم الأداة بس'],a:1,why:'الوضوح في المدخل هو جودة المخرج.'}],peers:[]}
 ];
 const PLACEMENT=[
 {topic:'أساسيات',q:'إعلان بيجيب ضغطات كتير ومبيعات قليلة. أول مكان تبص عليه؟',opts:['الاستهداف','صفحة المنتج والعرض','وقت النشر'],a:1,why:'الضغط شغال، التسريب بعد الضغطة.'},
@@ -411,14 +453,22 @@ themeBtn.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'l
 paintTheme();
 
 /* ================= Views ================= */
+const TYPE_META={
+  core:{label:'درس أساسي',chip:'orange',icon:'🎓'},
+  pro:{label:'مسار مهني',chip:'teal',icon:'🤝'},
+  ai:{label:'ذكاء اصطناعي',chip:'purple',icon:'🤖'}
+};
+const typeMeta=l=>TYPE_META[l.type]||TYPE_META.core;
 function lessonCard(l){
   const done=isDone(l.id), nxt=nextLesson()&&nextLesson().id===l.id&&!done;
-  return `<a class="card lesson-card ${done?'done':nxt?'next':''}" href="#/lesson/${l.id}">
+  const tm=typeMeta(l);
+  return `<a class="card lesson-card type-${l.type||'core'} ${done?'done':nxt?'next':''}" href="#/lesson/${l.id}">
     <div class="lesson-num">${done?'✓':l.n}</div>
     <div class="lc-body">
       <h3>${esc(l.title)}</h3>
       <p class="muted small">${esc(l.desc)}</p>
       <div class="lesson-meta">
+        <span class="chip type ${tm.chip}">${tm.icon} ${tm.label}</span>
         <span class="chip">الدرس ${l.n} من ${lessonsOf(l.level).length}</span>
         <span class="chip">${l.videos.length>1?l.videos.length+' فيديوهات': 'فيديو'} · ${esc(l.duration)}</span>
         <span class="chip">ملخص + اختبار</span>
@@ -450,7 +500,7 @@ function viewHome(){
 
   <section class="block">
     <div class="sec-head"><h2>المستوى الأول: التأسيس</h2></div>
-    <p class="sec-sub">افهم اللعبة قبل ما تلعبها — 6 دروس بالترتيب، كل درس فيديو وملخص واختبار وعروض من زملائك.</p>
+    <p class="sec-sub">افهم اللعبة قبل ما تلعبها — 8 دروس بالترتيب: 6 أساسية، ودرس مسار مهني، ودرس ذكاء اصطناعي — كل درس فيديو وملخص واختبار وعروض من زملائك.</p>
     <div class="lessons">${LESSONS.map(lessonCard).join('')}</div>
   </section>
 
@@ -491,11 +541,11 @@ function viewLevel(id){
     <div class="identity-grid">
       <div class="card"><div class="tag">🎓 هويتك بعد المستوى</div><p>${esc(l.identity)}</p></div>
       <div class="card"><div class="tag">🏁 المخرج العملي</div><p>${esc(l.outcome)}</p></div>
-      <div class="card"><div class="tag">🤝 المسار المهني</div><p>${esc(l.professional)}</p></div>
-      <div class="card"><div class="tag">🤖 طبقة الذكاء الاصطناعي</div><p>${esc(l.ai)}</p></div>
+      <div class="card"><div class="tag teal">🤝 المسار المهني</div><p>${esc(l.professional)}</p></div>
+      <div class="card"><div class="tag purple">🤖 طبقة الذكاء الاصطناعي</div><p>${esc(l.ai)}</p></div>
     </div>
     ${ls.length?`<div class="sec-head"><h2>دروس المستوى بالترتيب</h2></div>
-      <p class="sec-sub">كل درس: فيديو منتقى، ملخص، اختبار، وعروض شرح من زملائك.</p>
+      <p class="sec-sub">كل درس: فيديو منتقى، ملخص، اختبار، وعروض شرح من زملائك. دروس المسار المهني بالأخضر المزرقّ، ودروس الذكاء الاصطناعي بالبنفسجي.</p>
       <div class="lessons">${ls.map(lessonCard).join('')}</div>`
     :`<div class="sec-head"><h2>مواضيع المستوى</h2></div>
       <p class="sec-sub">الدروس قيد الإعداد والانتقاء — دي خريطة ما ستتعلمه.</p>
@@ -517,10 +567,11 @@ function viewLesson(id){
   const note=store.get('notes',{})[l.id]||'';
   app.innerHTML=`<div class="page">
     <div class="crumb"><a href="#/">الرئيسية</a> ← <a href="#/level/${lv.id}">المستوى ${lv.id}: ${esc(lv.name)}</a> ← الدرس ${l.n}</div>
-    <div class="page-head" style="margin-bottom:18px">
+    <div class="page-head type-${l.type||'core'}" style="margin-bottom:18px">
       <h1 style="font-size:clamp(1.4rem,4vw,2rem)">${esc(l.title)}</h1>
       <p>${esc(l.desc)}</p>
       <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:13px">
+        <span class="chip type ${typeMeta(l).chip}">${typeMeta(l).icon} ${typeMeta(l).label}</span>
         <span class="chip orange">الدرس ${l.n} من ${sibs.length}</span>
         <span class="chip">⏱ ${esc(l.duration)}</span>
         ${best!=null?`<span class="chip green">أفضل نتيجة اختبار: ${best}/${l.quiz.length}</span>`:''}
@@ -599,7 +650,7 @@ function viewLesson(id){
         <div class="card">
           <h3 style="margin-bottom:9px">دروس المستوى ${lv.id}</h3>
           ${sibs.map(s=>`<a class="chapter" href="#/lesson/${s.id}" style="text-decoration:none">
-            <span class="t">${isDone(s.id)?'✓':s.n}</span>
+            <span class="t" ${s.type==='pro'?'style="color:var(--teal2)"':s.type==='ai'?'style="color:var(--purple2)"':''}>${isDone(s.id)?'✓':s.n}</span>
             <span class="ct" ${s.id===l.id?'style="color:var(--orange2)"':''}>${esc(s.title)}</span></a>`).join('')}
         </div>
       </aside>
