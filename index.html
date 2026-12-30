@@ -921,7 +921,13 @@ function viewLesson(id){
   function playAt(vi,sec){
     const v=l.videos[vi]; if(!v)return;
     const frame=document.getElementById('videoFrame-'+vi); if(!frame)return;
-    frame.innerHTML=`<iframe width="100%" height="100%" style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/${esc(v.id)}?autoplay=1&rel=0&playsinline=1${sec?'&start='+Math.floor(sec):''}" title="${esc(v.title)}" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    const w=frame.clientWidth||640, h=Math.round(w*9/16);
+    frame.innerHTML='<div id="ytp-'+vi+'" style="position:absolute;inset:0"></div>';
+    const create=()=>{new YT.Player('ytp-'+vi,{width:w,height:h,videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,start:Math.floor(sec||0)},events:{onReady:e=>{const f=e.target.getIframe();f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';e.target.playVideo()}}})};
+    if(window.YT&&YT.Player)create();
+    else{window.__ytQueue=(window.__ytQueue||[]);window.__ytQueue.push(create);
+      if(!document.getElementById('ytApi')){const t=document.createElement('script');t.id='ytApi';t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);
+        window.onYouTubeIframeAPIReady=()=>{(window.__ytQueue||[]).forEach(f=>f());window.__ytQueue=[]}}}
     return frame;
   }
   document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{const vi=+b.dataset.play;playAt(vi,(l.videos[vi]&&l.videos[vi].start)||0)});
