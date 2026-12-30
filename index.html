@@ -921,9 +921,33 @@ function viewLesson(id){
   function playAt(vi,sec){
     const v=l.videos[vi]; if(!v)return;
     const frame=document.getElementById('videoFrame-'+vi); if(!frame)return;
-    const w=frame.clientWidth||640, h=Math.round(w*9/16);
-    frame.innerHTML='<div id="ytp-'+vi+'" style="position:absolute;inset:0"></div>';
-    const create=()=>{new YT.Player('ytp-'+vi,{width:w,height:h,videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,start:Math.floor(sec||0)},events:{onReady:e=>{const f=e.target.getIframe();f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';e.target.playVideo()}}})};
+    const reg=window.__ytPlayers=(window.__ytPlayers||{});
+    if(reg[vi]&&reg[vi].p){try{reg[vi].p.destroy()}catch(e){}delete reg[vi]}
+    const syncOne=entry=>{
+      if(!entry||!entry.frame.isConnected)return false;
+      const w=Math.round(entry.frame.clientWidth), h=Math.round(entry.frame.clientHeight);
+      if(w>0&&h>0&&entry.p){
+        try{if(typeof entry.p.setSize==='function')entry.p.setSize(w,h)}catch(e){}
+        try{const f=entry.p.getIframe&&entry.p.getIframe();if(f)f.style.cssText='display:block;position:absolute;inset:0;width:100%;height:100%;border:0'}catch(e){}
+      }
+      return true;
+    };
+    if(!window.__ytResizeBound){
+      window.__ytResizeBound=true;
+      let t=null;
+      const onR=()=>{clearTimeout(t);t=setTimeout(()=>{
+        const r=window.__ytPlayers||{};
+        Object.keys(r).forEach(k=>{if(!syncOne(r[k]))delete r[k]});
+      },120)};
+      window.addEventListener('resize',onR);
+      window.addEventListener('orientationchange',onR);
+    }
+    frame.innerHTML='<div id="ytp-'+vi+'" style="position:absolute;inset:0;width:100%;height:100%"></div>';
+    const create=()=>{
+      const entry={frame,p:null};
+      entry.p=new YT.Player('ytp-'+vi,{width:'100%',height:'100%',videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,start:Math.floor(sec||0)},events:{onReady:e=>{entry.p=e.target;syncOne(entry);try{e.target.playVideo()}catch(err){}}}});
+      reg[vi]=entry;
+    };
     if(window.YT&&YT.Player)create();
     else{window.__ytQueue=(window.__ytQueue||[]);window.__ytQueue.push(create);
       if(!document.getElementById('ytApi')){const t=document.createElement('script');t.id='ytApi';t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);
