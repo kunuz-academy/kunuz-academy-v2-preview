@@ -1262,6 +1262,48 @@ document.getElementById('langBtn').onclick=()=>{LANG=isEn()?'ar':'en';store.set(
 window.addEventListener('hashchange',route);
 route();
 </script>
+
+<style>
+#kzaChatBtn{position:fixed;bottom:20px;inset-inline-start:20px;z-index:99;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:0;border-radius:999px;padding:13px 20px;font-weight:900;font-family:inherit;box-shadow:0 10px 28px rgba(249,115,22,.45);cursor:pointer}
+#kzaChat{position:fixed;bottom:82px;inset-inline-start:20px;z-index:99;width:min(380px,calc(100vw - 32px));height:min(520px,70vh);background:var(--surface,#fff);color:var(--text,#111);border:1px solid var(--border,#ddd);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden}
+#kzaChat.open{display:flex}
+#kzaChat header{background:linear-gradient(135deg,#0b1f3a,#12325e);color:#fff;padding:14px 16px;font-weight:900;display:flex;justify-content:space-between;align-items:center}
+#kzaMsgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.kza-m{max-width:88%;padding:10px 13px;border-radius:14px;line-height:1.7;font-size:.93rem;white-space:pre-wrap}
+.kza-u{align-self:flex-start;background:#f97316;color:#fff}
+.kza-a{align-self:flex-end;background:var(--surface2,#eef2f7)}
+#kzaForm{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border,#ddd)}
+#kzaInput{flex:1;border:1px solid var(--border,#ccc);border-radius:12px;padding:11px;font-family:inherit;background:transparent;color:inherit}
+#kzaSend{background:#f97316;color:#fff;border:0;border-radius:12px;padding:0 18px;font-weight:900;cursor:pointer}
+</style>
+<button id="kzaChatBtn" type="button">💬 اسأل المساعد</button>
+<div id="kzaChat" role="dialog" aria-label="مساعد كنوز أكاديمي">
+<header><span>مساعد كنوز أكاديمي</span><button id="kzaClose" type="button" style="background:none;border:0;color:#fff;font-size:1.1rem;cursor:pointer">✕</button></header>
+<div id="kzaMsgs"><div class="kza-m kza-a">أهلًا بك في كنوز أكاديمي. اسألني عن الدرس الحالي وسأجيب من محتواه.</div></div>
+<form id="kzaForm"><input id="kzaInput" placeholder="اكتب سؤالك..." maxlength="500" autocomplete="off"><button id="kzaSend" type="submit">إرسال</button></form>
+</div>
+<script>
+(function(){
+var btn=document.getElementById('kzaChatBtn'),box=document.getElementById('kzaChat'),msgs=document.getElementById('kzaMsgs'),form=document.getElementById('kzaForm'),input=document.getElementById('kzaInput'),hist=[];
+btn.onclick=function(){box.classList.toggle('open');if(box.classList.contains('open'))input.focus()};
+document.getElementById('kzaClose').onclick=function(){box.classList.remove('open')};
+function add(t,c){var d=document.createElement('div');d.className='kza-m '+c;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function ctx(){
+ try{
+  var m=location.hash.match(/lesson\/(\d+-\d+)/);
+  if(m&&typeof LESSONS!=='undefined'){var l=LESSONS.find(function(x){return x.id===m[1]});if(l)return l.title+'\n'+(l.desc||'')+'\n'+(l.summary||'');}
+ }catch(e){}
+ return 'كنوز أكاديمي: منصة لبناء Marketer متكامل في 10 مستويات، المستوى الأول التأسيس ويشمل التسويق والجمهور وMedia Buying وTracking والمقاييس والتحليل وBrief.';
+}
+form.onsubmit=async function(e){e.preventDefault();var q=input.value.trim();if(!q)return;input.value='';add(q,'kza-u');var wait=add('جارٍ التفكير...','kza-a');
+ try{
+  var r=await fetch('https://kunuz-academy-chat.hady0mb.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({context:ctx(),question:q,history:hist})});
+  var d=await r.json();var a=d.answer||d.error||'حصلت مشكلة، حاول مرة أخرى.';
+  wait.textContent=a;hist.push({role:'user',text:q},{role:'model',text:a});
+ }catch(err){wait.textContent='تعذر الاتصال بالمساعد حاليًا، حاول مرة أخرى.'}
+ msgs.scrollTop=msgs.scrollHeight;};
+})();
+</script>
 </body>
 </html>
 
