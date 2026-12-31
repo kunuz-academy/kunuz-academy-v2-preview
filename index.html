@@ -95,14 +95,13 @@ nav.main a:hover,nav.main a.active{color:var(--text);background:var(--surface2)}
 .hero{background:radial-gradient(700px 340px at 85% -60px,rgba(249,115,22,.28),transparent 60%),radial-gradient(600px 300px at 10% 110%,rgba(27,58,107,.9),transparent 65%),linear-gradient(160deg,var(--navy2),var(--navy));color:#fff;padding:48px 28px 40px;border-radius:22px;position:relative;overflow:hidden;box-shadow:0 24px 48px -28px rgba(11,31,58,.6)}
 .hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1px);background-size:26px 26px;opacity:.35;pointer-events:none}
 .hero>*{position:relative}
-.hero-top{display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
-@media(min-width:860px){.hero-top{grid-template-columns:minmax(0,1.45fr) minmax(240px,.85fr);gap:36px}}
-.hero-copy{text-align:start}
-.hero-brand{display:flex;align-items:center;justify-content:flex-start}
-@media(min-width:860px){.hero-brand{justify-content:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:30px 24px;backdrop-filter:blur(6px)}}
+.hero-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.hero-copy{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+.hero-brand{display:flex;align-items:center;justify-content:center}
+.hero-brand .hero-logo{width:min(230px,60vw)}
 .hero .eyebrow{display:inline-block;background:rgba(249,115,22,.18);color:#fdba74;border:1px solid rgba(249,115,22,.45);padding:4px 14px;border-radius:999px;font-weight:800;font-size:.84rem;margin-bottom:14px}
-.hero p.lead{color:#c7d5ec;font-size:1.06rem;max-width:600px;margin:14px 0 24px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero p.lead{color:#c7d5ec;font-size:1.06rem;max-width:650px;margin:14px auto 24px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
 .hero-cta .btn-main{padding:14px 30px;font-size:1.03rem;box-shadow:0 12px 26px -10px rgba(249,115,22,.7)}
 .hero .ghost{color:#fff;border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.05)}
 .hero .ghost:hover{border-color:var(--orange);color:#fdba74}
@@ -113,8 +112,8 @@ nav.main a:hover,nav.main a.active{color:var(--text);background:var(--surface2)}
 .journey span{color:#b9c9e4;font-size:.89rem}
 @media(max-width:640px){
   .hero{padding:28px 16px 24px;border-radius:16px}
-  .hero-brand .hero-logo{width:170px!important}
-  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-brand .hero-logo{width:175px}
+  .hero-cta{flex-direction:column;align-items:stretch;width:100%}
   .hero-cta .btn{width:100%;justify-content:center;text-align:center}
   .hero-cta .ghost{font-size:.92rem;padding:11px 16px}
   .journey{grid-template-columns:1fr;margin-top:24px}
@@ -800,6 +799,7 @@ function viewHome(){
   app.innerHTML=`
   <div class="hero" style="margin-top:14px">
     <div class="hero-top">
+      <div class="hero-brand"><span class="hero-logo" style="aspect-ratio:320/118;filter:drop-shadow(0 0 14px rgba(56,150,255,.55)) drop-shadow(0 0 26px rgba(249,115,22,.35))">${logoSvg}</span></div>
       <div class="hero-copy">
         <span class="eyebrow">${tr('خارطة من 10 مستويات · المستوى الأول متاح كاملًا — 7 دروس مجانية','10-Level Roadmap · Level 1 Fully Available — 7 Free Lessons')}</span>
         <h1>${tr('من <bdi class="en-term" dir="ltr">Media Buyer</bdi><br>إلى <bdi class="en-term" dir="ltr">Marketer</bdi> متكامل','From Media Buyer<br>to Complete Marketer')}</h1>
@@ -810,7 +810,6 @@ function viewHome(){
         </div>
         ${done?`<p style="margin-top:14px;color:#c7d5ec;font-weight:700">${tr(`أتممت ${done} من أصل ${LESSONS.length} دروس في المستوى الأول`,`You completed ${done} of ${LESSONS.length} lessons in Level 1`)}</p>`:''}
       </div>
-      <div class="hero-brand"><span class="hero-logo" style="width:min(250px,68vw);aspect-ratio:320/118;filter:drop-shadow(0 0 14px rgba(56,150,255,.55)) drop-shadow(0 0 26px rgba(249,115,22,.35))">${logoSvg}</span></div>
     </div>
     <div class="journey">
       <div class="step"><div class="n">1</div><b>${tr('الفهم قبل الإنفاق','Understand Before Spending')}</b><span>${bidi(tr('التسويق، الجمهور، Tracking، وMetrics — بناء الأساس المهني السليم.','Marketing, audience, Tracking, and Metrics — building the right professional foundation.'))}</span></div>
