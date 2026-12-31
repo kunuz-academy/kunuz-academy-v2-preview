@@ -59,14 +59,23 @@ header{position:sticky;top:0;z-index:50;height:var(--header-h);background:color-
 .logo b{color:var(--orange)} .logo-text{display:none!important}
 .logo-chip{background:transparent;border-radius:10px;padding:3px 8px;display:inline-flex;align-items:center;flex:none;}
 .logo-chip img{height:38px;filter:drop-shadow(0 0 6px rgba(56,150,255,.55));width:auto;display:block}
-.hero-logo{background:transparent;padding:0;display:flex;justify-content:center;margin:0 auto 20px;}
+.hero-logo{background:transparent;padding:0;display:inline-flex;align-items:center;justify-content:center}
 .hero-logo img{height:84px;filter:drop-shadow(0 0 14px rgba(56,150,255,.65)) drop-shadow(0 0 26px rgba(249,115,22,.35));width:auto;display:block}
-@media(max-width:640px){.hero-logo img{height:64px}}
+@media(max-width:640px){.hero-logo img{height:60px}}
 nav.main{display:flex;gap:4px;margin-inline-start:auto}
 nav.main a{padding:7px 11px;border-radius:9px;font-weight:700;font-size:.93rem;color:var(--muted);white-space:nowrap}
 nav.main a:hover,nav.main a.active{color:var(--text);background:var(--surface2)}
-.icon-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:9px;padding:6px 11px;font-weight:700;font-size:.9rem;white-space:nowrap}
+.icon-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:9px;padding:6px 11px;font-weight:700;font-size:.9rem;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none}
 @media(max-width:760px){nav.main a.hide-m{display:none} .logo .logo-text{display:none}}
+@media(max-width:640px){
+  .header-in{gap:6px;padding:0 10px}
+  header .logo-chip{width:72px!important;height:27px!important;padding:1px 3px}
+  nav.main{gap:2px}
+  nav.main a{padding:5px 7px;font-size:.84rem}
+  .icon-btn{padding:5px 8px;font-size:.82rem}
+  #themeBtn .tb-lbl{display:none}
+  #themeBtn{width:34px;height:32px;padding:0;font-size:.95rem}
+}
 
 /* Buttons & chips */
 .btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:12px;padding:13px 26px;font-weight:800;font-size:1rem;background:var(--orange);color:#fff;transition:.15s}
@@ -83,20 +92,33 @@ nav.main a:hover,nav.main a.active{color:var(--text);background:var(--surface2)}
 .chip.type{font-weight:900}
 
 /* Hero */
-.hero{background:radial-gradient(700px 340px at 85% -60px,rgba(249,115,22,.28),transparent 60%),radial-gradient(600px 300px at 10% 110%,rgba(27,58,107,.9),transparent 65%),linear-gradient(160deg,var(--navy2),var(--navy));color:#fff;padding:56px 0 48px;position:relative;overflow:hidden}
+.hero{background:radial-gradient(700px 340px at 85% -60px,rgba(249,115,22,.28),transparent 60%),radial-gradient(600px 300px at 10% 110%,rgba(27,58,107,.9),transparent 65%),linear-gradient(160deg,var(--navy2),var(--navy));color:#fff;padding:48px 28px 40px;border-radius:22px;position:relative;overflow:hidden;box-shadow:0 24px 48px -28px rgba(11,31,58,.6)}
 .hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1px);background-size:26px 26px;opacity:.35;pointer-events:none}
-.hero .wrap{position:relative}
-.hero .eyebrow{display:inline-block;background:rgba(249,115,22,.18);color:#fdba74;border:1px solid rgba(249,115,22,.45);padding:4px 14px;border-radius:999px;font-weight:800;font-size:.85rem;margin-bottom:16px}
-.hero p.lead{color:#c7d5ec;font-size:1.08rem;max-width:620px;margin:14px 0 26px}
+.hero>*{position:relative}
+.hero-top{display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
+@media(min-width:860px){.hero-top{grid-template-columns:minmax(0,1.45fr) minmax(240px,.85fr);gap:36px}}
+.hero-copy{text-align:start}
+.hero-brand{display:flex;align-items:center;justify-content:flex-start}
+@media(min-width:860px){.hero-brand{justify-content:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:30px 24px;backdrop-filter:blur(6px)}}
+.hero .eyebrow{display:inline-block;background:rgba(249,115,22,.18);color:#fdba74;border:1px solid rgba(249,115,22,.45);padding:4px 14px;border-radius:999px;font-weight:800;font-size:.84rem;margin-bottom:14px}
+.hero p.lead{color:#c7d5ec;font-size:1.06rem;max-width:600px;margin:14px 0 24px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.hero .ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.hero-cta .btn-main{padding:14px 30px;font-size:1.03rem;box-shadow:0 12px 26px -10px rgba(249,115,22,.7)}
+.hero .ghost{color:#fff;border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.05)}
 .hero .ghost:hover{border-color:var(--orange);color:#fdba74}
-.journey{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:38px}
-.journey .step{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:16px;min-width:0}
-.journey .n{width:30px;height:30px;border-radius:9px;background:var(--orange);color:#fff;font-weight:900;display:grid;place-items:center;margin-bottom:9px}
-.journey b{display:block;margin-bottom:3px}
-.journey span{color:#b9c9e4;font-size:.9rem}
-@media(max-width:640px){.journey{grid-template-columns:1fr}.hero{padding:40px 0 36px}}
+.journey{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.journey .step{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:15px;min-width:0}
+.journey .n{width:28px;height:28px;border-radius:8px;background:var(--orange);color:#fff;font-weight:900;display:grid;place-items:center;margin-bottom:8px;font-size:.9rem}
+.journey b{display:block;margin-bottom:2px}
+.journey span{color:#b9c9e4;font-size:.89rem}
+@media(max-width:640px){
+  .hero{padding:28px 16px 24px;border-radius:16px}
+  .hero-brand .hero-logo{width:170px!important}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{width:100%;justify-content:center;text-align:center}
+  .hero-cta .ghost{font-size:.92rem;padding:11px 16px}
+  .journey{grid-template-columns:1fr;margin-top:24px}
+}
 
 /* Sections */
 section.block{padding:44px 0 8px}
@@ -107,6 +129,14 @@ section.block{padding:44px 0 8px}
 
 /* Lesson cards */
 .lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
+@media(min-width:960px){
+  .lessons{grid-template-columns:repeat(3,1fr)}
+  .lessons .lesson-card.type-pro{grid-column:1/-1;align-items:center;padding:22px 24px}
+  .lessons .lesson-card.type-pro .lc-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center}
+  .lessons .lesson-card.type-pro .lc-body h3{grid-column:1}
+  .lessons .lesson-card.type-pro .lc-body p{grid-column:1;max-width:68ch}
+  .lessons .lesson-card.type-pro .lesson-meta{grid-column:2;grid-row:1/3;margin-top:0;padding-top:0;justify-content:flex-end;align-items:center}
+}
 .lesson-card{display:flex;gap:14px;align-items:flex-start;transition:.15s;height:100%}
 .lesson-card .lc-body{flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
 .lesson-card:hover{border-color:var(--orange);transform:translateY(-2px)}
@@ -138,6 +168,17 @@ section.block{padding:44px 0 8px}
 .tool-card p{color:var(--muted);font-size:.92rem}
 
 /* Level map */
+.roadmap-now{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;border-inline-start:5px solid var(--orange);margin-bottom:14px}
+.roadmap-now .rn-main{flex:1;min-width:min(240px,100%)}
+.roadmap-now h3{font-size:1.15rem;margin:2px 0 4px}
+.roadmap-now .rn-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:min(220px,100%)}
+.roadmap-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:9px}
+.road-chip{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 13px;transition:.15s;min-width:0}
+.road-chip:hover{border-color:var(--orange);transform:translateY(-1px)}
+.road-chip .rc-num{width:28px;height:28px;border-radius:8px;background:var(--surface2);color:var(--muted);font-weight:900;font-size:.86rem;display:grid;place-items:center;flex:none}
+.road-chip .rc-body{flex:1;min-width:0}
+.road-chip .rc-name{font-weight:800;font-size:.9rem;color:var(--text);line-height:1.35}
+.road-chip .rc-tag{font-size:.74rem;color:var(--muted);font-weight:700}
 .level-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:14px}
 @media(min-width:1024px){.level-map{grid-template-columns:repeat(3,1fr)}.level-map .level-card:last-child{grid-column:1/-1}}
 .level-card{position:relative;transition:.15s}
@@ -241,6 +282,15 @@ textarea.notes:focus{outline:2px solid var(--orange);border-color:transparent}
 .peer .avatar{width:42px;height:42px;flex:none;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-weight:900;color:var(--orange2)}
 .peer .pb{flex:1;min-width:0;overflow-wrap:anywhere}
 .empty{border:1.5px dashed var(--border);border-radius:13px;padding:20px;text-align:center;color:var(--muted)}
+.peer-compact{padding:12px 15px;border-style:dashed;box-shadow:none;background:transparent}
+.peer-compact summary{font-size:.88rem;font-weight:700;color:var(--muted);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.peer-compact summary::-webkit-details-marker{display:none}
+.peer-compact summary::after{content:'+';color:var(--orange2);font-weight:900}
+.peer-compact[open] summary::after{content:'−'}
+.peer-compact p{margin-top:8px;font-size:.84rem;color:var(--muted);line-height:1.6}
+.lesson-head-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-top:13px}
+.lesson-head-chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+bdi.en-term{unicode-bidi:isolate;font-weight:inherit}
 
 /* Prev/next, footer, misc */
 .prevnext{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
@@ -272,7 +322,7 @@ footer .cols{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
       <a href="#/glossary" data-nav="glossary">القاموس</a>
     </nav>
     <button class="icon-btn" id="langBtn" type="button">EN</button>
-    <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">🌙 ليلي</button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي"><span class="tb-ico" aria-hidden="true">🌙</span><span class="tb-lbl">ليلي</span></button>
   </div>
 </header>
 <main id="app" class="wrap" style="min-height:70vh"></main>
@@ -293,16 +343,16 @@ footer .cols{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
    lesson.minutes = real video minutes (ceil) + summary/quiz allowance, used by study plan.
    Peer presentations: add {name, title, pdf} to lesson.peers. */
 const LEVELS=[
-{id:1,name:'التأسيس',tagline:'فهم المنظومة قبل التنفيذ',identity:'فاهم التسويق والميديا باينج كمنظومة، جاهز يتعلم التنفيذ.',outcome:'تحليل مكتوب لبيزنس حقيقي: جمهوره، فنله، وأهم 3 مقاييس له.',professional:'قراءة البريف وسؤال الأسئلة الصح — اكتشاف أن المشكلة قد لا تكون في الإعلان.',ai:'بحث سوق ومنافسين، تلخيص بريف، مراجعة أرقام.',topics:['ما هو التسويق: المنتج، السعر، التوزيع، الترويج','سلوك المستهلك ورحلة العميل (الفنل)','الجمهور والبيرسونا','مدخل الميديا باينج: المنصات والمزاد وأنواع الحملات','أساسيات Tracking: Pixel والأحداث وUTM','المقاييس والمؤشرات وقراءة النتائج']},
-{id:2,name:'التخطيط والاستراتيجية',tagline:'خطط قبل ما تصرف',identity:'بيبني خطة تسويق كاملة قبل أول جنيه إعلان.',outcome:'خطة تسويق 30 يوم لعميل أو مشروع حقيقي بميزانية موزعة.',professional:'التواصل مع العميل وإدارة التوقعات من أول اجتماع.',ai:'توليد زوايا رسالة أولية، تحليل منافسين، مسودات خطط تُراجع بشريًا.',topics:['SOSTAC والتخطيط الاستراتيجي','دراسة السوق والمنافسين والتموضع','تشكيل العرض: الباندل والضمان والتسعير','اختيار القنوات وتوزيع الميزانية','أساسيات الكريتيف: الهوك وزاوية الرسالة','خطة محتوى وإعلانات لأول 30 يوم']},
-{id:3,name:'إتقان المنصات',tagline:'مشغّل محترف',identity:'بيشغّل كل منصة بمنطقها، مش بزرارها.',outcome:'إطلاق حملة حقيقية على منصتين على الأقل بتراكينج سليم.',professional:'تحديثات العميل الدورية وإدارة طلبات التعديل اليومية.',ai:'مسودات نسخ إعلانية بزوايا متعددة، مراجعة إعدادات حملة قبل الإطلاق.',topics:['Meta Ads بعمق','TikTok Ads: منطق المحتوى أولًا','Snapchat Ads والجمهور الخليجي','Google Ads: بحث ويوتيوب وPerformance Max','إدارة الحسابات والصلاحيات وسياسات المنصات']},
-{id:4,name:'الكريتيف والكونتنت',tagline:'اصنع الإعلان اللي بيبيع',identity:'بيصنع كريتيف بيوقف الإصبع وبيحوّل، وبيعرف ليه اشتغل.',outcome:'5 نسخ كريتيف بزوايا مختلفة مع نتائج اختبارها.',professional:'تقديم الكريتيف للعميل والدفاع عن اختيار إبداعي بالأرقام.',ai:'توليد صور وفيديو وصوت، مع قاعدة: الذوق والحكم البشري هما القيمة.',topics:['علم الهوك والثواني الثلاث الأولى','زوايا الرسالة وكتابة الإعلان','UGC والمحتوى الأصيل','اختبار الكريتيف وقراءة Thumbstop وHold Rate','إنتاج فيديو وصور بالذكاء الاصطناعي وحقوق الاستخدام']},
-{id:5,name:'التحليل والتحسين المتقدم',tagline:'قرارات بالأرقام',identity:'بيشخّص أي حملة وبيعرف القرار الصح ومتى.',outcome:'تقرير تشخيص وخطة تحسين لحملة حقيقية بأرقامها.',professional:'عرض النتائج السيئة بصدق وخطة إصلاح — بدون خسارة العميل.',ai:'تحليل بيانات آلي، كشف أنماط شاذة، توليد فرضيات تستنج.',topics:['تشخيص الحملات: أين التسريب في الفنل','التستنج المنهجي ودلالته الإحصائية','السكيلينج وإدارة ميزانيات كبيرة','اقتصاديات الوحدة: CAC وLTV ونقطة التعادل','تقارير الإدارة: من الداتا لقرار']},
-{id:6,name:'الإيكوميرس والفنل الكامل',tagline:'فكّر في البيزنس',identity:'مسؤول عن رحلة الشراء كلها، مش الحملة بس.',outcome:'خطة فنل كامل لمتجر: اكتساب وتحويل واحتفاظ بأرقام مستهدفة.',professional:'التفاوض التجاري: ميزانية وعرض وموردون ومؤثرون — وإمتى تقول لأ.',ai:'أتمتة متابعة وريتينشن، شات بوتس عملاء، تخصيص رسائل على نطاق واسع.',topics:['صفحة المنتج والعرض: CRO عملي','سلة الشراء والدفع وتقليل التخلي','الريتينشن: إيميل وواتساب وبرامج ولاء','الماركت بليس وقنوات التوزيع','التسعير المتقدم والعروض الموسمية']},
-{id:7,name:'الجروث',tagline:'نمو مش بس إعلانات',identity:'بيبني محركات نمو متعددة، الإعلان واحد منها.',outcome:'3 تجارب نمو منفذة وموثقة بنتائجها، ناجحة أو فاشلة.',professional:'إقناع صاحب بيزنس بتجربة نمو غير مضمونة بحدود مخاطرة واضحة.',ai:'توليد أفكار تجارب، تحليل نتائج، أتمتة قنوات عضوية.',topics:['تجارب النمو: فرضية واختبار وقياس','القنوات العضوية: SEO ومحتوى ومجتمعات','الشراكات والتسويق بالمؤثرين','إطلاق منتجات ودخول أسواق جديدة','أوفلاين وفعاليات وعلاقات عامة (اختياري)']},
-{id:8,name:'البراند والمحتوى',tagline:'قيمة طويلة المدى',identity:'بيبني أصلًا تسويقيًا يعيش بعد الحملة.',outcome:'دليل براند وخطة محتوى ربع سنوية لمشروع حقيقي.',professional:'بيع الاستثمار طويل المدى لعميل عايز مبيعات بكرة.',ai:'سيستم محتوى كامل بالذكاء الاصطناعي بمعايير جودة بشرية.',topics:['استراتيجية براند: التموضع والصوت والهوية','استراتيجية محتوى وسوشيال ميديا كأصل','بناء جمهور مملوك: قائمة بريدية ومجتمع','قياس البراند: الوعي والتفضيل وحصة الصوت']},
-{id:9,name:'القيادة والإدارة',tagline:'قائد مش منفذ',identity:'بيدير فريق وعملاء وبيبني سيستم شغل.',outcome:'سيستم تشغيل مكتوب لفريق أو خدمة: أدوار وإجراءات ومؤشرات.',professional:'تفاوض عقود ورواتب وشراكات، اجتماعات صعبة، حل نزاعات.',ai:'إدارة فريق يعمل بأدوات ذكاء اصطناعي ومعايير قبول لمخرجاتها.',topics:['إدارة فريق ميديا بايرز: توظيف وتدريب وتقييم','إدارة عملاء متعددين وربحية كل حساب','تسعير الخدمات وبناء عروض وكالة وفريلانس','SOPs وضبط جودة ومراجعات دورية']},
-{id:10,name:'إدارة شركة كاملة بالذكاء الاصطناعي',tagline:'صاحب سيستم',identity:'شركة تسويق يديرها وكلاء ذكاء اصطناعي وهو يقودها.',outcome:'دورة عميل كاملة منفذة بوكلاء ذكاء اصطناعي تحت إشرافه وموثقة.',professional:'إقناع البشر بالعمل مع الوكلاء وقيادة التغيير.',ai:'هذا المستوى هو طبقة الذكاء الاصطناعي نفسها في صورتها الكاملة.',topics:['تصميم وكلاء ذكاء اصطناعي لكل قسم','أتمتة العمليات من البريف للتقرير','الحوكمة والصلاحيات وحدود اعتماد الإنسان','قياس الشركة كلها: ربحية وجودة ورضا عملاء','إدارة المخاطر: أخطاء الذكاء الاصطناعي وأمن البيانات']}
+{id:1,name:'التأسيس',tagline:'فهم المنظومة قبل التنفيذ',identity:'يفهم التسويق وMedia Buying كمنظومة متكاملة، ومستعد للانتقال إلى التنفيذ.',outcome:'تحليل مكتوب لنشاط تجاري حقيقي يتضمن جمهوره، وFunnel، وأهم 3 مؤشرات أداء.',professional:'قراءة Brief وطرح الأسئلة الصحيحة — لاكتشاف ما إذا كانت المشكلة في العرض أو في الإعلان.',ai:'بحث السوق والمنافسين، وتلخيص Brief، ومراجعة الأرقام.',topics:['مفهوم التسويق: المنتج، السعر، التوزيع، والترويج','سلوك المستهلك ورحلة العميل (Funnel)','الجمهور وBuyer Persona','مدخل إلى Media Buying: المنصات والمزاد وأنواع الحملات','أساسيات Tracking: Pixel والأحداث وUTM','المؤشرات الأساسية (Metrics) وقراءة النتائج']},
+{id:2,name:'التخطيط والاستراتيجية',tagline:'خطّط قبل الإنفاق',identity:'يبني خطة تسويق متكاملة قبل إنفاق أول ميزانية إعلانية.',outcome:'خطة تسويق لمدة 30 يومًا لعميل أو مشروع حقيقي بميزانية موزّعة.',professional:'التواصل مع العميل وإدارة التوقعات منذ الاجتماع الأول.',ai:'توليد زوايا رسائل أولية، وتحليل المنافسين، وإعداد مسودات خطط تخضع لمراجعة بشرية.',topics:['SOSTAC والتخطيط الاستراتيجي','دراسة السوق والمنافسين والتموضع (Positioning)','تصميم العرض: الحزمة والضمان والتسعير','اختيار القنوات وتوزيع الميزانية','أساسيات Creative: Hook وزاوية الرسالة','خطة محتوى وإعلانات لأول 30 يومًا']},
+{id:3,name:'إتقان المنصات',tagline:'تشغيل احترافي',identity:'يدير كل منصة وفق منطقها الخاص، لا بمجرد تشغيل إعداداتها.',outcome:'إطلاق حملة حقيقية على منصتين على الأقل مع Tracking متحقق منه.',professional:'تقديم تحديثات دورية للعميل وإدارة طلبات التعديل اليومية.',ai:'صياغة مسودات إعلانية بزوايا متعددة، ومراجعة إعدادات الحملة قبل الإطلاق.',topics:['Meta Ads بعمق','TikTok Ads: منطق المحتوى أولًا','Snapchat Ads والجمهور الخليجي','Google Ads: البحث ويوتيوب وPerformance Max','إدارة الحسابات والصلاحيات وسياسات المنصات']},
+{id:4,name:'الإبداع والمحتوى',tagline:'صناعة إعلان يحقق التحويل',identity:'يُنتج مادة إعلانية (Creative) تجذب الانتباه وتحقق التحويل، ويدرك أسباب نجاحها.',outcome:'5 نسخ Creative بزوايا مختلفة مع توثيق نتائج اختبارها.',professional:'عرض المواد الإعلانية على العميل والدفاع عن الخيارات الإبداعية بالبيانات.',ai:'توليد الصور والفيديو والصوت، مع قاعدة ثابتة: الذوق والحكم البشري هما مصدر القيمة.',topics:['منهجية Hook والثواني الثلاث الأولى','زوايا الرسالة وكتابة الإعلان','UGC والمحتوى الأصيل','اختبار Creative وقراءة Thumbstop وHold Rate','إنتاج الفيديو والصور بالذكاء الاصطناعي وحقوق الاستخدام']},
+{id:5,name:'التحليل والتحسين المتقدم',tagline:'قرارات مبنية على الأرقام',identity:'يشخّص أداء أي حملة ويحدد القرار الصحيح وتوقيته المناسب.',outcome:'تقرير تشخيص وخطة تحسين لحملة حقيقية بالاستناد إلى أرقامها.',professional:'عرض النتائج السلبية بشفافية مع خطة إصلاح واضحة دون فقدان ثقة العميل.',ai:'تحليل البيانات آليًا، واكتشاف الأنماط الشاذة، وتوليد فرضيات الاختبار.',topics:['تشخيص الحملات: تحديد موضع التسرّب في Funnel','الاختبار المنهجي والدلالة الإحصائية','التوسّع (Scaling) وإدارة الميزانيات الكبيرة','اقتصاديات الوحدة: CAC وLTV ونقطة التعادل','تقارير الإدارة: من البيانات إلى القرار']},
+{id:6,name:'التجارة الإلكترونية وFunnel الكامل',tagline:'تفكير على مستوى الأعمال',identity:'يدير رحلة الشراء كاملة، لا الحملة الإعلانية فقط.',outcome:'خطة Funnel متكاملة لمتجر إلكتروني تشمل الاكتساب والتحويل والاحتفاظ بأرقام مستهدفة.',professional:'التفاوض التجاري حول الميزانية والعرض والموردين والمؤثرين — ومعرفة متى يُرفض الطلب.',ai:'أتمتة المتابعة والاحتفاظ (Retention)، وروبوتات المحادثة، وتخصيص الرسائل على نطاق واسع.',topics:['صفحة المنتج والعرض: تحسين معدل التحويل (CRO)','سلة الشراء والدفع وتقليل التخلي','الاحتفاظ (Retention): البريد الإلكتروني وواتساب وبرامج الولاء','الأسواق الإلكترونية وقنوات التوزيع','التسعير المتقدم والعروض الموسمية']},
+{id:7,name:'النمو',tagline:'نمو يتجاوز الإعلانات',identity:'يبني محركات نمو متعددة، وتشكّل الإعلانات المدفوعة أحدها فقط.',outcome:'3 تجارب نمو منفّذة وموثّقة بنتائجها، سواء نجحت أم فشلت.',professional:'إقناع صاحب النشاط التجاري بتجربة نمو غير مضمونة ضمن حدود مخاطرة واضحة.',ai:'توليد أفكار التجارب، وتحليل النتائج، وأتمتة القنوات العضوية.',topics:['تجارب النمو: فرضية واختبار وقياس','القنوات العضوية: SEO والمحتوى والمجتمعات','الشراكات والتسويق عبر المؤثرين','إطلاق المنتجات ودخول أسواق جديدة','الأنشطة الميدانية والفعاليات والعلاقات العامة (اختياري)']},
+{id:8,name:'العلامة التجارية والمحتوى',tagline:'قيمة طويلة المدى',identity:'يبني أصلًا تسويقيًا يستمر أثره بعد انتهاء الحملة.',outcome:'دليل للعلامة التجارية (Brand Guide) وخطة محتوى ربع سنوية لمشروع حقيقي.',professional:'إقناع عميل يسعى لمبيعات فورية بأهمية الاستثمار طويل المدى.',ai:'نظام محتوى متكامل بالذكاء الاصطناعي وفق معايير جودة بشرية.',topics:['استراتيجية العلامة التجارية: التموضع والصوت والهوية','استراتيجية المحتوى وشبكات التواصل بوصفها أصلًا','بناء جمهور مملوك: قائمة بريدية ومجتمع','قياس العلامة التجارية: الوعي والتفضيل وحصة الصوت']},
+{id:9,name:'القيادة والإدارة',tagline:'قيادة لا تنفيذ فقط',identity:'يدير فريقًا وعملاء ويبني نظام تشغيل واضحًا للعمل.',outcome:'نظام تشغيل مكتوب لفريق أو خدمة يتضمن الأدوار والإجراءات ومؤشرات الأداء.',professional:'التفاوض على العقود والرواتب والشراكات، وإدارة الاجتماعات الصعبة وحل النزاعات.',ai:'إدارة فريق يستخدم أدوات الذكاء الاصطناعي وفق معايير قبول واضحة للمخرجات.',topics:['إدارة فريق Media Buying: التوظيف والتدريب والتقييم','إدارة عملاء متعددين وربحية كل حساب','تسعير الخدمات وبناء عروض الوكالة أو العمل الحر','إجراءات التشغيل القياسية (SOPs) وضبط الجودة والمراجعات الدورية']},
+{id:10,name:'إدارة شركة كاملة بالذكاء الاصطناعي',tagline:'امتلاك النظام',identity:'يقود شركة تسويق تشغّل عملياتها عبر وكلاء الذكاء الاصطناعي.',outcome:'دورة عميل كاملة منفّذة عبر وكلاء ذكاء اصطناعي بإشراف بشري وموثّقة بالكامل.',professional:'تمكين الفرق البشرية من العمل مع الوكلاء وقيادة التغيير.',ai:'يمثل هذا المستوى طبقة الذكاء الاصطناعي في صورتها الكاملة.',topics:['تصميم وكلاء ذكاء اصطناعي لكل قسم','أتمتة العمليات من Brief إلى التقرير','الحوكمة والصلاحيات وحدود الاعتماد البشري','قياس أداء الشركة ككل: الربحية والجودة ورضا العملاء','إدارة المخاطر: أخطاء الذكاء الاصطناعي وأمن البيانات']}
 ];
 /* Level 1 lessons — videos evaluated 2026-12-30 round 2 (see kunuz-academy-v2-level1-evaluation.md); all ≥75. Video object may carry start (seconds) for embed offset. */
 const LESSONS=[
@@ -691,10 +741,27 @@ function lsView(l){
 
 /* Theme */
 const themeBtn=document.getElementById('themeBtn');
+function bidi(str){
+  const safe=esc(str);
+  if(isEn())return safe;
+  return safe.replace(/و(?=[A-Za-z])/g,'و\u200A').replace(/([A-Za-z][A-Za-z0-9\s\-\/&+]*[A-Za-z0-9]|[A-Za-z]{2,})/g,m=>'<bdi class="en-term" dir="ltr">'+m+'</bdi>');
+}
+function cardDuration(l){
+  const d=String(l.duration||'');
+  if(isEn()){
+    const clean=d.replace(/\s*·\s*\d+\s*videos?/i,'').trim();
+    return l.videos.length>1?`${l.videos.length} videos · ${clean}`:clean;
+  }
+  const clean=d.replace(/\s*·\s*(فيديوهان|\d+\s*فيديوهات)/,'').replace(/دقيقة/,'د').trim();
+  return l.videos.length===2?`فيديوهان · ${clean}`:(l.videos.length>2?`${l.videos.length} فيديوهات · ${clean}`:clean);
+}
 function paintTheme(){
   const dark=document.documentElement.dataset.theme==='dark';
-  themeBtn.textContent=dark?tr('☀️ نهاري','☀️ Light'):tr('🌙 ليلي','🌙 Dark');
-  themeBtn.setAttribute('aria-label',tr('تبديل الوضع الليلي','Toggle dark mode'));
+  const ico=dark?'☀️':'🌙', lbl=dark?tr('نهاري','Light'):tr('ليلي','Dark');
+  const aria=tr('تبديل الوضع الليلي','Toggle dark mode');
+  themeBtn.innerHTML=`<span class="tb-ico" aria-hidden="true">${ico}</span><span class="tb-lbl">${lbl}</span>`;
+  themeBtn.setAttribute('aria-label',aria);
+  themeBtn.setAttribute('title',aria);
 }
 themeBtn.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
   document.documentElement.dataset.theme=t;store.set('theme',t);paintTheme()};
@@ -711,18 +778,15 @@ function lessonCard(raw){
   const l=lsView(raw);
   const done=isDone(l.id), nxt=nextLesson()&&nextLesson().id===l.id&&!done;
   const tm=typeMeta(l);
-  const vidLbl=isEn()?(l.videos.length>1?l.videos.length+' videos':'Video'):(l.videos.length>1?l.videos.length+' مقاطع فيديو':'فيديو');
   return `<a class="card lesson-card type-${l.type||'core'} ${done?'done':nxt?'next':''}" href="#/lesson/${l.id}">
     <div class="lesson-num">${done?'✓':l.n}</div>
     <div class="lc-body">
-      <h3>${esc(l.title)}</h3>
-      <p class="muted small">${esc(l.desc)}</p>
+      <h3>${bidi(l.title)}</h3>
+      <p class="muted small">${bidi(l.desc)}</p>
       <div class="lesson-meta">
         <span class="chip type ${tm.chip}">${tm.icon} ${tm.label}</span>
-        <span class="chip">${tr(`الدرس ${l.n} من ${lessonsOf(l.level).length}`,`Lesson ${l.n} of ${lessonsOf(l.level).length}`)}</span>
-        <span class="chip">${vidLbl} · ${esc(l.duration)}</span>
-        <span class="chip">${tr('ملخص + اختبار قصير','Summary + Quiz')}</span>
-        ${done?`<span class="chip green">${tr('مكتمل ✓','Completed ✓')}</span>`:nxt?`<span class="chip orange">${tr('الدرس التالي لك','Up Next')}</span>`:''}
+        <span class="chip">⏱ ${esc(cardDuration(l))}</span>
+        ${done?`<span class="chip green">${tr('مكتمل ✓','Completed ✓')}</span>`:nxt?`<span class="chip orange">${tr('التالي لك','Up Next')}</span>`:''}
       </div>
     </div></a>`;
 }
@@ -730,21 +794,28 @@ const LOGO_URI='data:image/webp;base64,UklGRjzqAABXRUJQVlA4WAoAAAAQAAAAfwIANQEAQ
 function viewHome(){
   const done=LESSONS.filter(l=>isDone(l.id)).length, nxt=lsView(nextLesson());
   const placement=store.get('placement',null);
+  const lv1=lvView(levelById(1)), lv1Pct=levelPct(1);
+  const comingLevels=LEVELS.slice(1).map(lvView);
+  const logoSvg=`<svg viewBox="0 0 320 118" role="img" aria-label="KUNUZ ACADEMY" style="display:block;width:100%;height:100%"><defs><linearGradient id="kzg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a1e"/><stop offset="1" stop-color="#f43f1e"/></linearGradient><linearGradient id="kzb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38b6ff"/><stop offset="1" stop-color="#1d6fe0"/></linearGradient></defs><text x="160" y="52" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="54" font-weight="900" font-style="italic" letter-spacing="1" fill="url(#kzg)">KUNUZ</text><text x="160" y="94" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="40" font-weight="900" font-style="italic" letter-spacing="3" fill="url(#kzb)">ACADEMY</text><path d="M28 108 Q160 88 292 108 Q160 100 28 108Z" fill="#f97316"/></svg>`;
   app.innerHTML=`
-  <div class="hero" style="margin:0 -16px;padding-inline:16px">
-    <div><span class="hero-logo" style="width:min(300px,80vw);aspect-ratio:320/118;filter:drop-shadow(0 0 14px rgba(56,150,255,.55)) drop-shadow(0 0 26px rgba(249,115,22,.35))"><svg viewBox="0 0 320 118" role="img" aria-label="KUNUZ ACADEMY" style="display:block;width:100%;height:100%"><defs><linearGradient id="kzg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a1e"/><stop offset="1" stop-color="#f43f1e"/></linearGradient><linearGradient id="kzb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38b6ff"/><stop offset="1" stop-color="#1d6fe0"/></linearGradient></defs><text x="160" y="52" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="54" font-weight="900" font-style="italic" letter-spacing="1" fill="url(#kzg)">KUNUZ</text><text x="160" y="94" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="40" font-weight="900" font-style="italic" letter-spacing="3" fill="url(#kzb)">ACADEMY</text><path d="M28 108 Q160 88 292 108 Q160 100 28 108Z" fill="#f97316"/></svg></span></div>
-    <span class="eyebrow">${tr('خارطة من 10 مستويات · المستوى الأول متاح كاملًا — 7 دروس مجانية','10-Level Roadmap · Level 1 Fully Available — 7 Free Lessons')}</span>
-    <h1>${tr('من Media Buyer<br>إلى Marketer متكامل','From Media Buyer<br>to Complete Marketer')}</h1>
-    <p class="lead">${tr('ابدأ بفهم منظومة التسويق وطبيعة النشاط التجاري قبل إطلاق الإعلانات، وتدرّج مستوىً تلو الآخر وصولًا إلى قيادة شركة تسويق متكاملة. يركّز كل مستوى على بناء هويتك المهنية، لا الاكتفاء بالمعلومات.','Start by understanding the marketing system and business fundamentals before launching ads, then advance level by level toward leading a complete marketing company. Each level builds your professional identity, not just your knowledge.')}</p>
-    <div class="hero-cta">
-      <a class="btn" href="#/lesson/${nxt.id}">${done?tr(`تابع: ${esc(nxt.title.split(':')[0])}`,`Continue: ${esc(nxt.title.split(':')[0])}`):tr('ابدأ الدرس الأول','Start Lesson 1')}</a>
-      <a class="btn ghost" href="#/placement">${tr('اختبار تحديد المستوى — اختر نقطة البداية المناسبة','Placement Test — Choose Your Starting Point')}</a>
+  <div class="hero" style="margin-top:14px">
+    <div class="hero-top">
+      <div class="hero-copy">
+        <span class="eyebrow">${tr('خارطة من 10 مستويات · المستوى الأول متاح كاملًا — 7 دروس مجانية','10-Level Roadmap · Level 1 Fully Available — 7 Free Lessons')}</span>
+        <h1>${tr('من <bdi class="en-term" dir="ltr">Media Buyer</bdi><br>إلى <bdi class="en-term" dir="ltr">Marketer</bdi> متكامل','From Media Buyer<br>to Complete Marketer')}</h1>
+        <p class="lead">${tr('ابدأ بفهم منظومة التسويق وطبيعة النشاط التجاري قبل إطلاق الإعلانات، وتدرّج مستوىً تلو الآخر وصولًا إلى قيادة شركة تسويق متكاملة. يركّز كل مستوى على بناء هويتك المهنية، لا الاكتفاء بالمعلومات.','Start by understanding the marketing system and business fundamentals before launching ads, then advance level by level toward leading a complete marketing company. Each level builds your professional identity, not just your knowledge.')}</p>
+        <div class="hero-cta">
+          <a class="btn btn-main" href="#/lesson/${nxt.id}">${done?tr(`تابع: ${bidi(nxt.title.split(':')[0])}`,`Continue: ${esc(nxt.title.split(':')[0])}`):tr('ابدأ الدرس الأول','Start Lesson 1')}</a>
+          <a class="btn ghost" href="#/placement">${tr('اختبار تحديد المستوى','Placement Test')}</a>
+        </div>
+        ${done?`<p style="margin-top:14px;color:#c7d5ec;font-weight:700">${tr(`أتممت ${done} من أصل ${LESSONS.length} دروس في المستوى الأول`,`You completed ${done} of ${LESSONS.length} lessons in Level 1`)}</p>`:''}
+      </div>
+      <div class="hero-brand"><span class="hero-logo" style="width:min(250px,68vw);aspect-ratio:320/118;filter:drop-shadow(0 0 14px rgba(56,150,255,.55)) drop-shadow(0 0 26px rgba(249,115,22,.35))">${logoSvg}</span></div>
     </div>
-    ${done?`<p style="margin-top:16px;color:#c7d5ec;font-weight:700">${tr(`أتممت ${done} من أصل ${LESSONS.length} دروس في المستوى الأول`,`You completed ${done} of ${LESSONS.length} lessons in Level 1`)}</p>`:''}
     <div class="journey">
-      <div class="step"><div class="n">1</div><b>${tr('الفهم قبل الإنفاق','Understand Before Spending')}</b><span>${tr('التسويق، الجمهور، Tracking، وMetrics — بناء الأساس المهني السليم.','Marketing, audience, Tracking, and Metrics — building the right professional foundation.')}</span></div>
-      <div class="step"><div class="n">2</div><b>${tr('التنفيذ والتحليل والتوسع','Execute, Analyze & Scale')}</b><span>${tr('إدارة المنصات، Creative، والتحليل وبناء Funnel متكامل قائم على البيانات.','Platform management, Creative, analysis, and full-Funnel execution driven by data.')}</span></div>
-      <div class="step"><div class="n">3</div><b>${tr('القيادة وبناء الأنظمة','Lead & Build Systems')}</b><span>${tr('بناء Brand وقيادة الفرق، وصولًا إلى إدارة شركة تسويق متكاملة.','Brand building and team leadership, up to running a complete marketing company.')}</span></div>
+      <div class="step"><div class="n">1</div><b>${tr('الفهم قبل الإنفاق','Understand Before Spending')}</b><span>${bidi(tr('التسويق، الجمهور، Tracking، وMetrics — بناء الأساس المهني السليم.','Marketing, audience, Tracking, and Metrics — building the right professional foundation.'))}</span></div>
+      <div class="step"><div class="n">2</div><b>${tr('التنفيذ والتحليل والتوسع','Execute, Analyze & Scale')}</b><span>${bidi(tr('إدارة المنصات، Creative، والتحليل وبناء Funnel متكامل قائم على البيانات.','Platform management, Creative, analysis, and full-Funnel execution driven by data.'))}</span></div>
+      <div class="step"><div class="n">3</div><b>${tr('القيادة وبناء الأنظمة','Lead & Build Systems')}</b><span>${bidi(tr('بناء Brand وقيادة الفرق، وصولًا إلى إدارة شركة تسويق متكاملة.','Brand building and team leadership, up to running a complete marketing company.'))}</span></div>
     </div>
   </div>
 
@@ -755,25 +826,38 @@ function viewHome(){
   </section>
 
   <section class="block">
+    <div class="sec-head"><h2>${tr('خريطة المستويات العشرة','The 10-Level Roadmap')}</h2></div>
+    <p class="sec-sub">${tr('يركّز كل مستوى على بناء هوية مهنية واضحة ومخرج عملي قابل للتطبيق. المستوى الأول متاح الآن، وتُفتح بقية المستويات تباعًا.','Each level builds a clear professional identity and a practical deliverable. Level 1 is available now, with subsequent levels opening progressively.')}</p>
+    <a class="card roadmap-now" href="#/level/1">
+      <div class="rn-main">
+        <div class="lv" style="font-size:.82rem;font-weight:900;color:var(--orange2)">${tr('المستوى 1 · متاح الآن','Level 1 · Available Now')}</div>
+        <h3>${esc(lv1.name)}</h3>
+        <p class="muted small">${bidi(lv1.identity)}</p>
+      </div>
+      <div class="rn-meta">
+        <span class="chip orange">${tr(`${LESSONS.length} دروس`,`${LESSONS.length} lessons`)}</span>
+        <div class="progress" style="min-width:110px"><i style="width:${lv1Pct}%"></i></div>
+        <span class="small muted" style="font-weight:800">${lv1Pct}%</span>
+      </div>
+    </a>
+    <div class="roadmap-strip" aria-label="${tr('المستويات القادمة','Upcoming Levels')}">
+      ${comingLevels.map(l=>`<a class="road-chip" href="#/level/${l.id}">
+        <span class="rc-num">${l.id}</span>
+        <span class="rc-body">
+          <span class="rc-name" style="display:block">${esc(l.name)}</span>
+          <span class="rc-tag">${tr('قيد الإعداد','Coming Soon')}</span>
+        </span>
+      </a>`).join('')}
+    </div>
+  </section>
+
+  <section class="block">
     <div class="sec-head"><h2>${tr('أدوات دعم التعلم','Learning Tools')}</h2></div>
     <p class="sec-sub">${tr('حدّد مستواك الحالي، ونظّم جدولك الدراسي، وراجع المصطلحات التسويقية الأساسية عند الحاجة.','Assess your current level, organize your study schedule, and review essential marketing terms anytime.')}</p>
     <div class="tools">
       <a class="card tool-card" href="#/placement"><div class="tool-ico">🎯</div><h3>${tr('اختبار تحديد المستوى','Placement Test')}</h3><p>${placement?tr(`نتيجتك الأخيرة: ${placement.score} من ${placement.total} — اضغط لإعادة الاختبار`,`Last score: ${placement.score} of ${placement.total} — click to retake`):tr('12 سؤالًا تساعدك على اختيار نقطة البداية المناسبة لمستواك.','12 questions to help you choose the right starting point.')}</p></a>
       <a class="card tool-card" href="#/plan"><div class="tool-ico">🗓️</div><h3>${tr('خطة دراسة أسبوعية','Weekly Study Plan')}</h3><p>${tr('جدول جلسات أسبوعي مبني على الوقت المتاح لديك، مع متابعة لإنجازك.','A weekly session schedule based on your available time, with progress tracking.')}</p></a>
-      <a class="card tool-card" href="#/glossary"><div class="tool-ico">📖</div><h3>${tr('قاموس المصطلحات','Glossary')}</h3><p>${tr(`${GLOSSARY.length} مصطلحًا تسويقيًا (Metrics وTracking وغيرها) بشرح عربي مبسّط وقابل للبحث.`,`${GLOSSARY.length} marketing terms (Metrics, Tracking, and more) with clear, searchable explanations.`)}</p></a>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="sec-head"><h2>${tr('خريطة المستويات العشرة','The 10-Level Roadmap')}</h2></div>
-    <p class="sec-sub">${tr('يركّز كل مستوى على بناء هوية مهنية واضحة ومخرج عملي قابل للتطبيق. يستمر المسار المهني معك عبر جميع المستويات، مع دمج تطبيقات الذكاء الاصطناعي تدريجيًا في المراحل المتقدمة.','Each level focuses on building a clear professional identity and a practical deliverable. The professional track accompanies you throughout, with AI applications integrated progressively in advanced levels.')}</p>
-    <div class="level-map">${LEVELS.map(raw=>{
-      const l=lvView(raw), ls=lessonsOf(l.id), pct=levelPct(l.id);
-      return `<a class="card level-card" href="#/level/${l.id}">
-        <div class="lv">${tr(`المستوى ${l.id}`,`Level ${l.id}`)} · ${esc(l.tagline)}</div>
-        <h3>${esc(l.name)}</h3><p>${esc(l.identity)}</p>
-        <div class="foot">${ls.length?`<span class="chip orange">${tr(`${ls.length} دروس`,`${ls.length} lessons`)}</span><div class="progress"><i style="width:${pct}%"></i></div><span class="small muted">${pct}%</span>`:`<span class="chip">${tr('قيد الإعداد','Coming Soon')}</span>`}</div>
-      </a>`}).join('')}
+      <a class="card tool-card" href="#/glossary"><div class="tool-ico">📖</div><h3>${tr('قاموس المصطلحات','Glossary')}</h3><p>${bidi(tr(`${GLOSSARY.length} مصطلحًا تسويقيًا (Metrics وTracking وغيرها) بشرح عربي مبسّط وقابل للبحث.`,`${GLOSSARY.length} marketing terms (Metrics, Tracking, and more) with clear, searchable explanations.`))}</p></a>
     </div>
   </section>`;
 }
@@ -787,14 +871,14 @@ function viewLevel(id){
     <div class="page-head">
       <span class="chip orange">${tr(`المستوى ${l.id}`,`Level ${l.id}`)} · ${esc(l.tagline)}</span>
       <h1 style="margin-top:12px">${esc(l.name)}</h1>
-      <p>${esc(l.identity)}</p>
+      <p>${bidi(l.identity)}</p>
       ${ls.length?`<div style="display:flex;gap:12px;align-items:center;margin-top:16px;max-width:420px"><div class="progress"><i style="width:${pct}%"></i></div><b>${pct}%</b></div>`:''}
     </div>
     <div class="identity-grid">
-      <div class="card"><div class="tag">🎓 ${tr('الهوية المهنية بعد المستوى','Professional Identity')}</div><p>${esc(l.identity)}</p></div>
-      <div class="card"><div class="tag">🏁 ${tr('المخرج العملي','Practical Deliverable')}</div><p>${esc(l.outcome)}</p></div>
-      <div class="card"><div class="tag teal">🤝 ${tr('المسار المهني','Professional Track')}</div><p>${esc(l.professional)}</p></div>
-      <div class="card"><div class="tag purple">🤖 ${tr('طبقة الذكاء الاصطناعي','AI Layer')}</div><p>${esc(l.ai)}</p></div>
+      <div class="card"><div class="tag">🎓 ${tr('الهوية المهنية بعد المستوى','Professional Identity')}</div><p>${bidi(l.identity)}</p></div>
+      <div class="card"><div class="tag">🏁 ${tr('المخرج العملي','Practical Deliverable')}</div><p>${bidi(l.outcome)}</p></div>
+      <div class="card"><div class="tag teal">🤝 ${tr('المسار المهني','Professional Track')}</div><p>${bidi(l.professional)}</p></div>
+      <div class="card"><div class="tag purple">🤖 ${tr('طبقة الذكاء الاصطناعي','AI Layer')}</div><p>${bidi(l.ai)}</p></div>
     </div>
     ${ls.length?`<div class="sec-head"><h2>${tr('دروس المستوى بالترتيب','Lessons in Order')}</h2></div>
       <p class="sec-sub">${tr('كل درس: فيديو منتقى، ملخص، اختبار، وعروض شرح من زملائك. ودرس المسار المهني مميز باللون الأخضر المزرقّ.','Each lesson includes a curated video, summary, quiz, and peer presentations. The professional-track lesson is highlighted in teal.')}</p>
@@ -802,7 +886,7 @@ function viewLevel(id){
     :`<div class="sec-head"><h2>${tr('مواضيع المستوى','Level Topics')}</h2></div>
       <p class="sec-sub">${tr('الدروس قيد الإعداد والانتقاء — هذه خريطة الموضوعات التي ستتعلمها.','Lessons are currently in preparation — here is the roadmap of topics you will cover.')}</p>
       <ul class="topic-list">${l.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
-      <div class="notice" style="margin-top:22px">${tr('المستوى ده قيد الإعداد. كمّل المستوى الأول دلوقتي، وكل مستوى بيفتح لما دروسه تجهز بجودة تستاهل وقتك.','This level is currently in preparation. Complete Level 1 now — each level opens once its lessons meet our quality bar.')}</div>
+      <div class="notice" style="margin-top:22px">${tr('هذا المستوى قيد الإعداد حاليًا. أكمل المستوى الأول الآن، وسيُتاح كل مستوى فور جاهزية دروسه بالمستوى المطلوب.','This level is currently in preparation. Complete Level 1 now — each level opens once its lessons meet our quality bar.')}</div>
       <a class="btn" href="#/level/1">${tr('الانتقال إلى المستوى الأول','Go to Level 1')}</a>`}
     <div class="prevnext ${l.id===1||l.id===10?'solo':''}">
       ${prevLv?`<a class="card" href="#/level/${prevLv.id}"><div class="dir">${tr('المستوى السابق','Previous Level')}</div><b>${esc(prevLv.name)}</b></a>`:''}
@@ -822,14 +906,16 @@ function viewLesson(id){
   app.innerHTML=`<div class="page">
     <div class="crumb"><a href="#/">${tr('الرئيسية','Home')}</a> ${arrowFwd()} <a href="#/level/${lv.id}">${tr(`المستوى ${lv.id}: ${esc(lv.name)}`,`Level ${lv.id}: ${esc(lv.name)}`)}</a> ${arrowFwd()} ${tr(`الدرس ${l.n}`,`Lesson ${l.n}`)}</div>
     <div class="page-head type-${l.type||'core'}" style="margin-bottom:18px">
-      <h1 style="font-size:clamp(1.4rem,4vw,2rem)">${esc(l.title)}</h1>
-      <p>${esc(l.desc)}</p>
-      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:13px">
-        <span class="chip type ${typeMeta(l).chip}">${typeMeta(l).icon} ${typeMeta(l).label}</span>
-        <span class="chip orange">${tr(`الدرس ${l.n} من ${sibs.length}`,`Lesson ${l.n} of ${sibs.length}`)}</span>
-        <span class="chip">⏱ ${esc(l.duration)}</span>
-        ${best!=null?`<span class="chip green">${tr(`أفضل نتيجة في الاختبار: ${best}/${l.quiz.length}`,`Best quiz score: ${best}/${l.quiz.length}`)}</span>`:''}
-        ${done?`<span class="chip green">${tr('مكتمل ✓','Completed ✓')}</span>`:''}
+      <h1 style="font-size:clamp(1.4rem,4vw,2rem)">${bidi(l.title)}</h1>
+      <p>${bidi(l.desc)}</p>
+      <div class="lesson-head-bar">
+        <div class="lesson-head-chips">
+          <span class="chip type ${typeMeta(l).chip}">${typeMeta(l).icon} ${typeMeta(l).label}</span>
+          <span class="chip orange">${tr(`الدرس ${l.n} من ${sibs.length}`,`Lesson ${l.n} of ${sibs.length}`)}</span>
+          <span class="chip">⏱ ${esc(cardDuration(l))}</span>
+          ${best!=null?`<span class="chip green">${tr(`أفضل نتيجة: ${best}/${l.quiz.length}`,`Best score: ${best}/${l.quiz.length}`)}</span>`:''}
+        </div>
+        <button class="btn sm done-btn ${done?'is-done':''}" id="doneBtn" type="button">${done?tr('✓ مكتمل — اضغط للإلغاء','✓ Completed — click to undo'):tr('تحديد الدرس كمكتمل','Mark lesson complete')}</button>
       </div>
     </div>
 
@@ -852,18 +938,14 @@ function viewLesson(id){
         <span style="color:#c7d5ec;font-size:.88rem">${tr(`ائتمان المصدر: <bdi>${esc(v.channel)}</bdi>`,`Credit: <bdi>${esc(v.channel)}</bdi>`)}</span>
       </div>
     </div>`).join('')}
-    <div style="display:flex;justify-content:flex-start;margin-bottom:16px">
-      <button class="btn sm done-btn ${done?'is-done':''}" id="doneBtn" type="button">${done?tr('✓ مكتمل — اضغط للإلغاء','✓ Completed — click to undo'):tr('تحديد الدرس كمكتمل','Mark lesson complete')}</button>
-    </div>
-
     <div class="lesson-grid">
       <div style="min-width:0">
         <div class="card" style="margin-bottom:16px">
           <h3 style="margin-bottom:9px">🎯 ${tr('مخرجات التعلم','Learning Outcomes')}</h3>
-          <ul style="padding-inline-start:20px">${l.outcomes.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>
+          <ul style="padding-inline-start:20px">${l.outcomes.map(o=>`<li>${bidi(o)}</li>`).join('')}</ul>
         </div>
 
-        <details class="fold" ${l.summary?'':'open'}>
+        <details class="fold" open>
           <summary>📝 ${tr('ملخص الدرس','Lesson Summary')}</summary>
           <div class="fold-body">${l.summary?l.summary:`<p class="muted">${tr('سيظهر الملخص هنا متضمنًا أهم النقاط والخطوات العملية.','The summary will appear here with key takeaways and practical steps.')}</p>`}</div>
         </details>
@@ -889,24 +971,26 @@ function viewLesson(id){
           ${l.chapters.map(c=>`<button class="chapter" type="button" data-seek="${c.t}"><span class="t">${fmtT(c.t)}</span><span class="ct">${esc(c.title)}</span></button>`).join('')}
         </div>`:''}
 
-        <div class="card" style="margin-bottom:16px">
+        <div class="card" style="margin-bottom:14px">
+          <h3 style="margin-bottom:9px">${tr(`دروس المستوى ${lv.id}`,`Level ${lv.id} Lessons`)}</h3>
+          ${sibs.map(s=>`<a class="chapter" href="#/lesson/${s.id}" style="text-decoration:none">
+            <span class="t" ${s.type==='pro'?'style="color:var(--teal2)"':s.type==='ai'?'style="color:var(--purple2)"':''}>${isDone(s.id)?'✓':s.n}</span>
+            <span class="ct" ${s.id===l.id?'style="color:var(--orange2)"':''}>${bidi(s.title)}</span></a>`).join('')}
+        </div>
+
+        ${l.peers&&l.peers.length?`<div class="card">
           <h3 style="margin-bottom:5px">👥 ${tr('من زملائك','From Your Peers')}</h3>
-          <p class="muted small" style="margin-bottom:12px">${tr('عروض تقديمية من زملاء الفريق حول الموضوع نفسه — اجتهادات شخصية تكمّل الدرس الأساسي، ويُنشر كل عرض باسم صاحبه.','Presentations from teammates on the same topic — personal contributions that complement the core lesson, credited to each author.')}</p>
-          ${l.peers&&l.peers.length?l.peers.map(p=>`
+          <p class="muted small" style="margin-bottom:10px">${tr('عروض تقديمية من زملاء الفريق حول الموضوع نفسه، ويُنشر كل عرض باسم صاحبه.','Presentations from teammates on the same topic, credited to each author.')}</p>
+          ${l.peers.map(p=>`
             <div class="peer">
               <div class="avatar">${esc((p.name||'؟').trim().charAt(0))}</div>
               <div class="pb"><b>${esc(p.title)}</b><br><span class="muted small">${tr('شرح: ','By: ')}${esc(p.name)}</span></div>
               <a class="btn ghost sm" href="${esc(p.pdf)}" target="_blank" rel="noopener">${tr('افتح العرض','Open Deck')}</a>
-            </div>`).join('')
-          :`<div class="empty">${tr('لا توجد عروض زملاء لهذا الدرس بعد.<br>إذا أعددت عرضًا تقديميًا حول الموضوع، أرسله إلى الإدارة لنشره هنا باسمك.','No peer presentations for this lesson yet.<br>If you prepared a presentation on this topic, send it to the team to publish under your name.')}</div>`}
-        </div>
-
-        <div class="card">
-          <h3 style="margin-bottom:9px">${tr(`دروس المستوى ${lv.id}`,`Level ${lv.id} Lessons`)}</h3>
-          ${sibs.map(s=>`<a class="chapter" href="#/lesson/${s.id}" style="text-decoration:none">
-            <span class="t" ${s.type==='pro'?'style="color:var(--teal2)"':s.type==='ai'?'style="color:var(--purple2)"':''}>${isDone(s.id)?'✓':s.n}</span>
-            <span class="ct" ${s.id===l.id?'style="color:var(--orange2)"':''}>${esc(s.title)}</span></a>`).join('')}
-        </div>
+            </div>`).join('')}
+        </div>`:`<details class="card peer-compact">
+          <summary>👥 ${tr('عروض الزملاء (لا توجد عروض بعد)','Peer presentations (none yet)')}</summary>
+          <p>${tr('إذا أعددت عرضًا تقديميًا حول موضوع هذا الدرس، أرسله إلى الإدارة لنشره هنا باسمك.','If you prepared a presentation on this topic, send it to the team to publish under your name.')}</p>
+        </details>`}
       </aside>
     </div>
 
@@ -1290,16 +1374,28 @@ document.getElementById('kzaClose').onclick=function(){box.classList.remove('ope
 function add(t,c){var d=document.createElement('div');d.className='kza-m '+c;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 function ctx(){
  try{
-  var m=location.hash.match(/lesson\/(\d+-\d+)/);
-  if(m&&typeof LESSONS!=='undefined'){var l=LESSONS.find(function(x){return x.id===m[1]});if(l)return l.title+'\n'+(l.desc||'')+'\n'+(l.summary||'');}
+  if(typeof LESSONS!=='undefined'){
+   var cur=(location.hash.match(/lesson\/(\d+-\d+)/)||[])[1];
+   return 'دروس المستوى الأول في كنوز أكاديمي (الدرس الحالي: '+(cur||'لا يوجد')+'):\n'+LESSONS.map(function(l){
+     return '[#/lesson/'+l.id+'] '+l.title+'\n'+(l.desc||'')+'\n'+String(l.summary||'').slice(0,1400);
+   }).join('\n\n');
+  }
  }catch(e){}
- return 'كنوز أكاديمي: منصة لبناء Marketer متكامل في 10 مستويات، المستوى الأول التأسيس ويشمل التسويق والجمهور وMedia Buying وTracking والمقاييس والتحليل وBrief.';
+ return 'كنوز أكاديمي: منصة لبناء Marketer متكامل في 10 مستويات.';
 }
-form.onsubmit=async function(e){e.preventDefault();var q=input.value.trim();if(!q)return;input.value='';add(q,'kza-u');var wait=add('جارٍ التفكير...','kza-a');
+function renderLinks(el,text){
+ el.textContent='';
+ var parts=String(text).split(/(\[#\/lesson\/[\d-]+\])/g);
+ parts.forEach(function(p){
+  var m=p.match(/^\[#\/lesson\/([\d-]+)\]$/);
+  if(m){var a=document.createElement('a');a.href='#/lesson/'+m[1];a.textContent='اذهب إلى الدرس ←';a.style.cssText='color:#ea580c;font-weight:900';a.onclick=function(){box.classList.remove('open')};el.appendChild(a);}
+  else el.appendChild(document.createTextNode(p));
+ });
+}form.onsubmit=async function(e){e.preventDefault();var q=input.value.trim();if(!q)return;input.value='';add(q,'kza-u');var wait=add('جارٍ التفكير...','kza-a');
  try{
   var r=await fetch('https://kunuz-academy-chat.hady0mb.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({context:ctx(),question:q,history:hist})});
   var d=await r.json();var a=d.answer||d.error||'حصلت مشكلة، حاول مرة أخرى.';
-  wait.textContent=a;hist.push({role:'user',text:q},{role:'model',text:a});
+  renderLinks(wait,a);hist.push({role:'user',text:q},{role:'model',text:a});
  }catch(err){wait.textContent='تعذر الاتصال بالمساعد حاليًا، حاول مرة أخرى.'}
  msgs.scrollTop=msgs.scrollHeight;};
 })();
